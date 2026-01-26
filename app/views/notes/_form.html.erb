@@ -12,19 +12,19 @@
                        id: "note_timestamp" %>
     
     <%= f.text_area :content, 
-                    placeholder: "Add a note at the current timestamp...",
+                    placeholder: "add a note...",
                     rows: 3,
-                    data: { note_form_target: "contentField" } %>
+                    data: { 
+                      note_form_target: "contentField",
+                      action: "focus->note-form#handleFocus"
+                    } %>
     
     <div class="form-actions">
-      <span class="timestamp-display" data-note-form-target="timestampDisplay">
-        No timestamp selected
-      </span>
       <%= f.submit "Add Note", 
                    data: { 
-                     controller: "video-player",
-                     action: "mousedown->video-player#captureTimestamp"
-                   } %>
+                     note_form_target: "submitButton"
+                   },
+                   style: "display: none;" %>
     </div>
   </div>
 <% end %>

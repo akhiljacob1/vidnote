@@ -31,12 +31,6 @@ export default class extends Controller {
       
       if (timestampInput) {
         timestampInput.value = currentTime
-        
-        // Update display if it exists
-        const display = document.querySelector('[data-note-form-target="timestampDisplay"]')
-        if (display) {
-          display.textContent = this.formatTimestamp(currentTime)
-        }
       }
     }
   }

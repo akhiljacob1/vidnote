@@ -1,15 +1,10 @@
 <li id="<%= dom_id(note) %>" class="note-item">
-  <div class="note-content">
-    <div class="note-timestamp">
-      <button 
-        type="button"
-        class="timestamp-link"
-        data-controller="video-player"
-        data-action="click->video-player#seekTo"
-        data-timestamp="<%= note.timestamp %>">
-        <%= format_timestamp(note.timestamp) %>
-      </button>
-    </div>
+  <div class="note-content"
+       data-controller="video-player"
+       data-action="click->video-player#seekTo"
+       data-timestamp="<%= note.timestamp %>"
+       style="cursor: pointer;">
+    <div class="note-timestamp"><%= format_timestamp(note.timestamp) %></div>
     <div class="note-text"><%= note.content %></div>
   </div>
   <div class="note-actions">
