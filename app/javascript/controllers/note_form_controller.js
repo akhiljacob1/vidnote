@@ -27,9 +27,12 @@ export default class extends Controller {
   }
 
   handleClickOutside(event) {
-    // Hide button if click is outside the form element
+    // Hide button if click is outside the form element, but only if field is empty
     if (!this.element.contains(event.target)) {
-      this.hideSubmitButton()
+      const hasContent = this.hasContentFieldTarget && this.contentFieldTarget.value.trim().length > 0
+      if (!hasContent) {
+        this.hideSubmitButton()
+      }
       // Mark that we should capture timestamp on next focus
       this.shouldCaptureTimestampOnFocus = true
     } else {
@@ -52,6 +55,27 @@ export default class extends Controller {
 
   handleInput() {
     this.updateSubmitButtonState()
+    // Show button if there's content and timestamp exists
+    if (this.hasContentFieldTarget && this.contentFieldTarget.value.trim().length > 0 && this.currentTimestamp !== null) {
+      this.updateAndRevealSubmitButton()
+    }
+  }
+
+  handleKeydown(event) {
+    // Submit form on Meta+Enter (Mac) or Ctrl+Enter (Windows/Linux)
+    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault()
+      
+      // Only submit if button is enabled (has content and timestamp)
+      if (this.hasSubmitButtonTarget && 
+          this.hasContentFieldTarget && 
+          !this.submitButtonTarget.disabled &&
+          this.contentFieldTarget.value.trim().length > 0) {
+        this.element.requestSubmit()
+        this.resetForm()
+        this.contentFieldTarget.blur()
+      }
+    }
   }
 
   updateAndRevealSubmitButton() {
@@ -73,6 +97,7 @@ export default class extends Controller {
   hideSubmitButton() {
     if (this.hasSubmitButtonTarget) {
       this.submitButtonTarget.style.display = "none"
+      this.submitButtonTarget.disabled = true
     }
   }
 
@@ -89,10 +114,7 @@ export default class extends Controller {
     if (this.hasTimestampFieldTarget) {
       this.timestampFieldTarget.value = ""
     }
-    if (this.hasSubmitButtonTarget) {
-      this.submitButtonTarget.style.display = "none"
-      this.submitButtonTarget.disabled = true
-    }
+    this.hideSubmitButton()
     this.currentTimestamp = null
     this.shouldCaptureTimestampOnFocus = true
   }
