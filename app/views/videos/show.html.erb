@@ -1,22 +1,34 @@
-<div class="video-container">
-  <h1><%= @video.title %></h1>
-  
-  <div data-controller="video-player">
-    <div id="mux-player" 
-         data-video-player-target="player"
-         data-mux-playback-id="<%= @video.mux_playback_id %>">
+<div class="flex flex-col lg:flex-row h-screen">
+  <!-- Left section: Video (3/4 on large screens) -->
+  <div class="lg:w-3/4 px-4 py-6 bg-gray-100 overflow-y-auto">
+    <h1 class="text-3xl font-semibold mb-4 text-gray-900 h-10"><%= @video.title %></h1>
+    <div class="bg-white rounded-lg shadow-lg overflow-hidden" data-controller="video-player">
+      <div id="mux-player" 
+           class="w-full aspect-video bg-black"
+           data-video-player-target="player"
+           data-mux-playback-id="<%= @video.mux_playback_id %>">
+      </div>
     </div>
   </div>
 
-  <div class="notes-section">
-    <h2>Notes</h2>
-    
-    <div id="note_form">
-      <%= render "notes/form", video: @video, note: @video.notes.new %>
+  <!-- Right section: Form and Notes (1/4 on large screens) -->
+  <div class="lg:w-1/4 flex flex-col bg-white border-l border-gray-300 h-full pt-14">
+    <!-- Form Section -->
+    <div class="px-4 py-6 flex-shrink-0">
+      <div id="note_form">
+        <%= render "notes/form", video: @video, note: @video.notes.new %>
+      </div>
     </div>
 
-    <div id="notes_list">
-      <%= render "notes/list", notes: @notes %>
+    <!-- Divider -->
+    <div class="border-t border-gray-200"></div>
+
+    <!-- Notes List Section -->
+    <div class="px-4 py-6 flex-1 overflow-hidden flex flex-col">
+      <h2 class="text-xl font-semibold mb-4 text-gray-900">Notes</h2>
+      <div id="notes_list" class="flex-1 overflow-y-auto">
+        <%= render "notes/list", notes: @notes %>
+      </div>
     </div>
   </div>
 </div>

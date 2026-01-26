@@ -1,7 +1,9 @@
 <div class="notes-list">
   <% if notes && notes.any? %>
-    <ul>
+    <ul class="space-y-3">
       <%= render partial: 'notes/note', collection: notes %>
     </ul>
+  <% else %>
+    <p class="text-gray-500 text-sm text-center py-8">No notes yet. Add your first note while watching the video!</p>
   <% end %>
 </div>
