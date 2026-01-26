@@ -1,0 +1,30 @@
+<%= form_with model: [video, note], 
+              data: { 
+                controller: "note-form",
+                action: "turbo:submit-end->note-form#resetForm"
+              },
+              local: false do |f| %>
+  <div class="note-form">
+    <%= f.hidden_field :timestamp, 
+                       data: { 
+                         note_form_target: "timestampField"
+                       },
+                       id: "note_timestamp" %>
+    
+    <%= f.text_area :content, 
+                    placeholder: "Add a note at the current timestamp...",
+                    rows: 3,
+                    data: { note_form_target: "contentField" } %>
+    
+    <div class="form-actions">
+      <span class="timestamp-display" data-note-form-target="timestampDisplay">
+        No timestamp selected
+      </span>
+      <%= f.submit "Add Note", 
+                   data: { 
+                     controller: "video-player",
+                     action: "mousedown->video-player#captureTimestamp"
+                   } %>
+    </div>
+  </div>
+<% end %>

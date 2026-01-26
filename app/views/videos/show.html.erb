@@ -1,0 +1,26 @@
+<div class="video-container">
+  <h1><%= @video.title %></h1>
+  
+  <div data-controller="video-player">
+    <div id="mux-player" 
+         data-video-player-target="player"
+         data-mux-playback-id="<%= @video.mux_playback_id %>">
+    </div>
+  </div>
+
+  <div class="notes-section">
+    <h2>Notes</h2>
+    
+    <div id="note_form">
+      <%= render "notes/form", video: @video, note: Note.new %>
+    </div>
+
+    <div id="notes_list" data-turbo-permanent>
+      <%= render "notes/list", notes: @notes %>
+    </div>
+  </div>
+</div>
+
+<%= content_for :head do %>
+  <script src="https://unpkg.com/@mux/mux-player"></script>
+<% end %>

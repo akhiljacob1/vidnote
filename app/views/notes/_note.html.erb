@@ -1,0 +1,24 @@
+<li id="<%= dom_id(note) %>" class="note-item">
+  <div class="note-content">
+    <div class="note-timestamp">
+      <button 
+        type="button"
+        class="timestamp-link"
+        data-controller="video-player"
+        data-action="click->video-player#seekTo"
+        data-timestamp="<%= note.timestamp %>">
+        <%= format_timestamp(note.timestamp) %>
+      </button>
+    </div>
+    <div class="note-text"><%= note.content %></div>
+  </div>
+  <div class="note-actions">
+    <%= button_to "Delete", 
+                  video_note_path(note.video, note), 
+                  method: :delete,
+                  form: { 
+                    data: { turbo_confirm: "Are you sure?" }
+                  },
+                  class: "delete-button" %>
+  </div>
+</li>
