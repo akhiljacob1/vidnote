@@ -15,12 +15,8 @@
       <%= render "notes/form", video: @video, note: Note.new %>
     </div>
 
-    <div id="notes_list" data-turbo-permanent>
+    <div id="notes_list">
       <%= render "notes/list", notes: @notes %>
     </div>
   </div>
 </div>
-
-<%= content_for :head do %>
-  <script src="https://unpkg.com/@mux/mux-player"></script>
-<% end %>
