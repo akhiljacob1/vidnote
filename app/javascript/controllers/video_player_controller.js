@@ -23,18 +23,6 @@ export default class extends Controller {
     window.videoPlayer = this.muxPlayer
   }
 
-  captureTimestamp(event) {
-    const mainPlayer = document.querySelector('#mux-player mux-player') || window.videoPlayer
-    if (mainPlayer) {
-      const currentTime = Math.floor(mainPlayer.currentTime || 0)
-      const timestampInput = document.getElementById('note_timestamp')
-      
-      if (timestampInput) {
-        timestampInput.value = currentTime
-      }
-    }
-  }
-
   seekTo(event) {
     const timestamp = parseInt(event.currentTarget.dataset.timestamp)
     const mainPlayer = document.querySelector('#mux-player mux-player') || window.videoPlayer
@@ -42,11 +30,5 @@ export default class extends Controller {
       mainPlayer.currentTime = timestamp
       mainPlayer.play()
     }
-  }
-
-  formatTimestamp(seconds) {
-    const minutes = Math.floor(seconds / 60)
-    const secs = Math.floor(seconds % 60)
-    return `${String(minutes).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
   }
 }

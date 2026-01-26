@@ -1,11 +1,7 @@
 <div class="notes-list">
   <% if notes && notes.any? %>
     <ul>
-      <% notes.each do |note| %>
-        <%= render "notes/note", note: note %>
-      <% end %>
+      <%= render partial: 'notes/note', collection: notes %>
     </ul>
-  <% else %>
-    <p class="no-notes">No notes yet. Add your first note while watching the video!</p>
   <% end %>
 </div>
