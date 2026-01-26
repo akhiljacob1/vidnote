@@ -1,5 +1,5 @@
 <%= turbo_stream.update "notes_list" do %>
-  <%= render "notes/list", notes: @video.notes.reverse_order %>
+  <%= render "notes/list", notes: @notes %>
 <% end %>
 
-<%= turbo_stream.replace "note_form", partial: "notes/form", locals: { video: @video, note: @video.notes.new } %>
+<%= turbo_stream.replace "note_form", partial: "notes/form", locals: { video: @video, note: @new_note } %>
