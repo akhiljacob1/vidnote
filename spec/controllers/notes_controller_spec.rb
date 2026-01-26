@@ -72,11 +72,11 @@ RSpec.describe NotesController, type: :controller do
           post :create, params: invalid_params, format: :turbo_stream
           expect(response).to have_http_status(:success)
           expect(response.content_type).to include("text/vnd.turbo-stream.html")
-          
+
           # Verify the note has errors
           expect(assigns(:note)).not_to be_valid
           expect(assigns(:note).errors[:content]).to be_present
-          
+
           # Verify the turbo_stream replaces the form
           expect(response.body).to include('turbo-stream action="replace" target="note_form"')
         end

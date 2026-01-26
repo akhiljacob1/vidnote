@@ -1,0 +1,3 @@
+<%= turbo_stream.replace dom_id(@note) do %>
+  <%= render "notes/note", note: @note, video: @video %>
+<% end %>

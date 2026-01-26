@@ -1,0 +1,44 @@
+<%= form_with model: [video, note], 
+              data: { 
+                controller: "note-edit-form",
+                turbo_frame: dom_id(note)
+              },
+              local: false do |f| %>
+  <div class="ring ring-gray-400 rounded-lg m-0.5 flex flex-col gap-2 transition duration-200 focus-within:ring-blue-500 focus-within:ring-2">
+    <div class="flex-1 flex flex-col space-y-4 overflow-y-auto p-2">
+      <% if note.errors.any? %>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-2">
+          <ul class="list-disc list-inside space-y-1 text-xs text-red-800">
+            <% note.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <%= f.hidden_field :timestamp %>
+      
+      <%= f.text_area :content, 
+                      rows: 4,
+                      class: "w-full px-1 rounded-lg focus:outline-none resize-none text-gray-900 placeholder-gray-400 bg-transparent",
+                      data: { 
+                        note_edit_form_target: "contentField",
+                        original_content: note.content,
+                        action: "input->note-edit-form#handleInput"
+                      } %>
+      
+      <div class="flex gap-2">
+        <%= f.submit "Save", 
+                    data: { 
+                      note_edit_form_target: "submitButton"
+                    },
+                    disabled: true,
+                    class: "bg-blue-600 text-white text-sm font-medium py-1.5 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors hover:cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed" %>
+        <%= link_to "Cancel", 
+                    video_note_path(video, note),
+                    data: { turbo_frame: dom_id(note) },
+                    class: "bg-gray-200 text-gray-700 text-sm font-medium py-1.5 px-4 rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 transition-colors" %>
+      </div>
+    </div>
+  </div>
+<% end %>

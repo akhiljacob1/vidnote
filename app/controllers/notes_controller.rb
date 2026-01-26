@@ -16,6 +16,33 @@ class NotesController < ApplicationController
     end
   end
 
+  def show
+    @note = Note.find(params[:id])
+    @video = @note.video
+  end
+
+  def edit
+    @note = Note.find(params[:id])
+    @video = @note.video
+  end
+
+  def update
+    @note = Note.find(params[:id])
+    @video = @note.video
+
+    if @note.update(note_params.except(:timestamp))
+      respond_to do |format|
+        format.turbo_stream
+        format.html { redirect_to video_path(@video) }
+      end
+    else
+      respond_to do |format|
+        format.turbo_stream { render turbo_stream: turbo_stream.replace(dom_id(@note), partial: "notes/edit_form", locals: { note: @note, video: @video }) }
+        format.html { render :edit, status: :unprocessable_entity }
+      end
+    end
+  end
+
   def destroy
     @note = Note.find(params[:id])
     @video = @note.video

@@ -1,6 +1,6 @@
 <div class="notes-list">
   <% if notes && notes.any? %>
-    <ul class="space-y-3">
+    <ul>
       <%= render partial: 'notes/note', collection: notes %>
     </ul>
   <% else %>

@@ -1,6 +1,6 @@
-<div class="flex flex-col lg:flex-row h-screen">
+<div class="flex flex-col lg:flex-row h-screen overflow-y-auto lg:overflow-hidden">
   <!-- Left section: Video (3/4 on large screens) -->
-  <div class="lg:w-3/4 px-4 py-6 bg-gray-100 overflow-y-auto">
+  <div class="lg:w-3/4 px-4 py-6 bg-gray-100 lg:overflow-y-auto">
     <h1 class="text-3xl font-semibold mb-4 text-gray-900 h-10"><%= @video.title %></h1>
     <div class="bg-white rounded-lg shadow-lg overflow-hidden" data-controller="video-player">
       <div id="mux-player" 
@@ -12,7 +12,7 @@
   </div>
 
   <!-- Right section: Form and Notes (1/4 on large screens) -->
-  <div class="lg:w-1/4 flex flex-col bg-white border-l border-gray-300 h-full pt-14">
+  <div class="lg:w-1/4 flex flex-col bg-white border-l border-gray-300 h-full lg:pt-14">
     <!-- Form Section -->
     <div class="px-4 py-6 flex-shrink-0">
       <div id="note_form">

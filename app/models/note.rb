@@ -3,6 +3,6 @@ class Note < ApplicationRecord
 
   # Validations
   validates :content, presence: true, length: { maximum: 5000 }
-  validates :timestamp, presence: true, 
+  validates :timestamp, presence: true,
             numericality: { only_integer: true, greater_than_or_equal_to: 0 }
 end

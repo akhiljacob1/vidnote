@@ -10,7 +10,7 @@ Rails.application.routes.draw do
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
 
   resources :videos, only: [ :show ] do
-    resources :notes, only: [ :create, :destroy ]
+    resources :notes, only: [ :create, :destroy, :show, :edit, :update ]
   end
 
   root "videos#show"
