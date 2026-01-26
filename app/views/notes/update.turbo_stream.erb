@@ -1,3 +1,7 @@
 <%= turbo_stream.replace dom_id(@note) do %>
-  <%= render "notes/note", note: @note, video: note.video %>
+  <% if @note.errors.any? %>
+    <%= render "notes/edit_form", note: @note, video: @video %>
+  <% else %>
+    <%= render "notes/note", note: @note %>
+  <% end %>
 <% end %>

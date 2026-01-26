@@ -1,1 +1,8 @@
 <%= turbo_stream.remove dom_id(@note) %>
+
+<% if @notes_count == 0 %>
+  <%# If there are no notes, replace the notes_ul list with the no notes message %>
+  <%= turbo_stream.replace "notes_ul" do %>
+    <%= render "notes/empty_state" %>
+  <% end %>
+<% end %>

@@ -1,5 +1,14 @@
-<%= turbo_stream.update "notes_list" do %>
-  <%= render "notes/list", notes: @notes %>
+<% if @notes_count == 1 %>
+  <%# If it's the first note, replace the no notes message with notes_ul list %>
+  <%= turbo_stream.replace "no_notes_message" do %>
+    <ul id="notes_ul">
+      <%= render @note %>
+    </ul>
+  <% end %>
+<% else %>
+  <%= turbo_stream.prepend "notes_ul" do %>
+    <%= render @note %>
+  <% end %>
 <% end %>
 
 <%= turbo_stream.replace "note_form", partial: "notes/form", locals: { video: @video, note: @new_note } %>

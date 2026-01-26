@@ -29,3 +29,5 @@
 
 en:
   hello: "Hello world"
+  notes:
+    empty_state: "No notes here yet :("

@@ -4,7 +4,7 @@ class NotesController < ApplicationController
     @note = @video.notes.build(note_params)
 
     if @note.save
-      @notes = @video.notes.reverse_order
+      @notes_count = @video.notes.size
       @new_note = @video.notes.new
       respond_to do |format|
         format.turbo_stream
@@ -24,19 +24,21 @@ class NotesController < ApplicationController
 
   def edit
     @note = Note.find(params[:id])
+    @video = @note.video
   end
 
   def update
     @note = Note.find(params[:id])
+    @video = @note.video
 
     if @note.update(note_params.except(:timestamp))
       respond_to do |format|
         format.turbo_stream
-        format.html { redirect_to video_path(note.video) }
+        format.html { redirect_to video_path(@video) }
       end
     else
       respond_to do |format|
-        format.turbo_stream { render turbo_stream: turbo_stream.replace(dom_id(@note), partial: "notes/edit_form", locals: { note: @note, video: note.video }) }
+        format.turbo_stream { render :update, status: :unprocessable_entity }
         format.html { render :edit, status: :unprocessable_entity }
       end
     end
@@ -46,6 +48,7 @@ class NotesController < ApplicationController
     @note = Note.find(params[:id])
     @video = @note.video
     @note.destroy
+    @notes_count = @video.notes.size
 
     respond_to do |format|
       format.turbo_stream
