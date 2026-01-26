@@ -50,11 +50,23 @@ export default class extends Controller {
     }
   }
 
+  handleInput() {
+    this.updateSubmitButtonState()
+  }
+
   updateAndRevealSubmitButton() {
     if (this.hasSubmitButtonTarget && this.currentTimestamp !== null) {
       const formattedTimestamp = this.formatTimestamp(this.currentTimestamp)
       this.submitButtonTarget.value = `Add a note at ${formattedTimestamp}`
       this.submitButtonTarget.style.display = "block"
+      this.updateSubmitButtonState()
+    }
+  }
+
+  updateSubmitButtonState() {
+    if (this.hasSubmitButtonTarget && this.hasContentFieldTarget) {
+      const hasContent = this.contentFieldTarget.value.trim().length > 0
+      this.submitButtonTarget.disabled = !hasContent
     }
   }
 
@@ -79,6 +91,7 @@ export default class extends Controller {
     }
     if (this.hasSubmitButtonTarget) {
       this.submitButtonTarget.style.display = "none"
+      this.submitButtonTarget.disabled = true
     }
     this.currentTimestamp = null
     this.shouldCaptureTimestampOnFocus = true

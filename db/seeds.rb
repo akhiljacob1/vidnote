@@ -4,7 +4,6 @@
 
 # Create a default video for development
 puts 'Seeding...'
-Video.find_or_create_by!(mux_playback_id: "EcHgOK9coz5K4rjSwOkoE7Y7O01201YMIC200RI6lNxnhs") do |video|
-  video.title = "Sample Video"
-end
+video = FactoryBot.create(:video)
+FactoryBot.create(:note, video:)
 puts 'Finished seeding'

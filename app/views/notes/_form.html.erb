@@ -5,6 +5,16 @@
               },
               local: false do |f| %>
   <div class="note-form">
+    <% if note.errors.any? %>
+      <div class="error-messages">
+        <ul>
+          <% note.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
     <%= f.hidden_field :timestamp, 
                        data: { 
                          note_form_target: "timestampField"
@@ -12,11 +22,11 @@
                        id: "note_timestamp" %>
     
     <%= f.text_area :content, 
-                    placeholder: "add a note...",
+                    placeholder: "Add a note...",
                     rows: 3,
                     data: { 
                       note_form_target: "contentField",
-                      action: "focus->note-form#handleFocus"
+                      action: "focus->note-form#handleFocus input->note-form#handleInput"
                     } %>
     
     <div class="form-actions">
@@ -24,6 +34,7 @@
                    data: { 
                      note_form_target: "submitButton"
                    },
+                   disabled: true,
                    style: "display: none;" %>
     </div>
   </div>
